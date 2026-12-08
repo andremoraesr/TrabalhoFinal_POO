@@ -15,7 +15,7 @@ public class Pop_upConsultar {
 
         int cod = Integer.parseInt(codigoDigitado.trim());          //passa para inteiro
 
-        String resultado = controller.encontraEquipamento(cod);
+        String resultado = controller.encontraEquipamento(cod).toString();
 
         if(resultado == null) {
             JOptionPane.showMessageDialog(

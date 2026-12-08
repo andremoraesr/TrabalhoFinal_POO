@@ -29,7 +29,7 @@ public class GerenciaAlocacao {
 
     public void alocarEquip(String nome, int dias, int id) {
         Alocacao rent = this.buscaCliente(nome);
-        Equipamento gear = this.cadEquip.consultarEquip(id);
+        Equipamento gear = this.cadEquip.encontraEquipamento(id);
         AlocEquip equip = rent.buscaAlocEquip(id);
 
 
@@ -156,7 +156,7 @@ public class GerenciaAlocacao {
             double total = this.valorTotal(nome);
 
             for (AlocEquip l : rent.getEquipAlocated()) {
-                this.cadEquip.consultarEquip(l.getEquip().getCodID()).setDisponivel(true);
+                this.cadEquip.encontraEquipamento(l.getEquip().getCodID()).setDisponivel(true);
                 if (l.estaAtrasado())
                     System.out.println("ID: " + l.getEquip().getCodID() + ". Item devolvido com atraso." +
                             " Multa acrecesntada ao pagamento");
@@ -168,7 +168,7 @@ public class GerenciaAlocacao {
         else {
             AlocEquip equip = rent.buscaAlocEquip(ID);
 
-            this.cadEquip.consultarEquip(equip.getEquip().getCodID()).setDisponivel(true);
+            this.cadEquip.encontraEquipamento(equip.getEquip().getCodID()).setDisponivel(true);
 
             if(equip.estaAtrasado())
                 System.out.println("ID: " + equip.getEquip().getCodID() + ". Item devolvido com atraso." +

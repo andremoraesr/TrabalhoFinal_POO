@@ -48,10 +48,10 @@ public class ControleEquipamento {
         System.out.println("======================================================");
     }
 
-    public String encontraEquipamento(int cod) {
+    public Equipamento encontraEquipamento(int cod) {
         for(Equipamento eq:equipamento) {
             if(eq.getCodID() == cod) {
-                return eq.toString();
+                return eq;
             }
         }
         return null;

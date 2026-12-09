@@ -1,6 +1,7 @@
 package Alocacao;
 
 import CadastraCliente.Cliente;
+import Excecoes.GerenciamentoException;
 
 import javax.swing.*;
 import java.awt.*;
@@ -36,8 +37,15 @@ public class JanelaCriarLocacao extends JFrame {
                 int d = (Integer)dias.getValue();
                 int id = Integer.parseInt(ID.getText());
                 if(!ID.getText().isEmpty()) {
-                    controller.alocarEquip(nome, d, id);
-                    ID.setText("");
+                    try {
+                        controller.alocarEquip(nome, d, id);
+                        ID.setText("");
+                    } catch (GerenciamentoException exc)
+                    {
+                        JOptionPane.showMessageDialog(
+                                JanelaCriarLocacao.this, exc.getMessage(), "ID duplicado", JOptionPane.ERROR_MESSAGE
+                        );
+                    }
                 }
                 else {
                     System.out.println("\nCampo vazio.\n");

@@ -218,13 +218,8 @@ public class GerenciaAlocacao {
     {
         Alocacao rent = this.buscaCliente(nome);
 
-        if(rent == null) {
-            System.out.println("\nEsse cliente não está cadastrado.\n");
-        }
-        else {
-            System.out.println("HISTÓRICO\nCLIENTE: " + rent.getClient().getNome() + "\n");
-            System.out.println(rent.getHistorico());
-        }
+        System.out.println("HISTÓRICO\nCLIENTE: " + rent.getClient().getNome() + "\n");
+        System.out.println(rent.getHistorico());
     }
 
     public void locacoesAtivas()

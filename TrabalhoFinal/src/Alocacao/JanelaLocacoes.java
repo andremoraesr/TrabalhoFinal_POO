@@ -2,6 +2,7 @@ package Alocacao;
 
 import CadastraCliente.Cliente;
 import CadastraCliente.ControleCliente;
+import Excecoes.GerenciamentoException;
 
 import javax.swing.*;
 import java.awt.*;
@@ -54,7 +55,17 @@ public class JanelaLocacoes extends JFrame {
             @Override
             public void actionPerformed(ActionEvent e) {
                 int id = Integer.parseInt(idEq.getText());
-                controller.devolucao(nomeCLI.getText(), id);
+
+                try {
+                    controller.devolucao(nomeCLI.getText(), id);
+                } catch (GerenciamentoException exc)
+                {
+                    JOptionPane.showMessageDialog(
+                            JanelaLocacoes.this, exc.getMessage(), "Erro devolução", JOptionPane.ERROR_MESSAGE
+                    );
+                }
+
+
                 idEq.setText("");
                 nomeCLI.setText("");
             }
@@ -70,7 +81,14 @@ public class JanelaLocacoes extends JFrame {
         botaoHistorico.addActionListener(new ActionListener() {
             @Override
             public void actionPerformed(ActionEvent e) {
-                controller.historicoCliente(nomeCLI.getText());
+                try {
+                    controller.historicoCliente(nomeCLI.getText());
+                } catch (GerenciamentoException exc)
+                {
+                    JOptionPane.showMessageDialog(
+                            JanelaLocacoes.this, exc.getMessage(), "Erro Histórico Cliente", JOptionPane.ERROR_MESSAGE
+                    );
+                }
             }
         });
 

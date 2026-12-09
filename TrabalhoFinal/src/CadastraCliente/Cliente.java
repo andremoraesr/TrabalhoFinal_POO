@@ -11,8 +11,8 @@ public class Cliente {
     }
 
     public String toString() {
-        return "NOME: " + this.nome + "\nCPF: " +  this.cpf + "\nFONE: "
-                + this.telefone + "\nE-MAIL: " + this.email + "\n";
+        return "NOME: " + this.nome + " || CPF: " +  this.cpf + " || FONE: "
+                + this.telefone + " || E-MAIL: " + this.email + "\n";
         //"<html><b>Nome:</b> " + nome + " | <b>CPF:</b> " + cpf +
         //"<br><b>Telefone:</b> " + telefone + " | <b>Email:</b> " + email + "</html>";
         //dessa forma garante que haverá quebra de linha ao listar clientes, mas vou testar sem as tags quando estiver pronto

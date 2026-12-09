@@ -16,8 +16,9 @@ public class JanelaListarEquipamentos {
         janela.setSize(1000, 800);
         janela.setLayout(new BorderLayout());
         painel.setLayout(new BoxLayout(painel, BoxLayout.Y_AXIS));
+        painel.add(botaoVoltar);
 
-        ArrayList<Equipamento> equipamentos = controller.getEquipamentos();
+        ArrayList<Equipamento> equipamentos = controller.getEquipamento();
 
         if(equipamentos.isEmpty()) {
             painel.add(new JLabel("Nenhum equipamento cadastrado."));

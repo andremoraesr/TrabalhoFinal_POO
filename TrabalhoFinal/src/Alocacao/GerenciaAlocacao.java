@@ -3,7 +3,8 @@ package Alocacao;
 import CadastraEquipamentos.ControleEquipamento;
 import CadastraCliente.*;
 import Equipamentos.Equipamento;
-import java.time.LocalDate;
+import Excecoes.*;
+
 
 import java.util.ArrayList;
 
@@ -20,62 +21,97 @@ public class GerenciaAlocacao {
     }
 
     //MÉTODOS
-    public void cadastroCliente(Cliente c) {
+    public void cadastroCliente(Cliente c)
+        throws CadastroClienteException
+    {
         //Colocar excessão caso coloque um nome já cadastrado
+        for (Alocacao l : this.listAlocacoes)
+        {
+            if(l.getClient().getNome().equals(c.getNome()))
+                throw new CadastroClienteException("Nome já registrado");
+            if(l.getClient().getCpf().equals(c.getCpf()))
+                throw new CadastroClienteException("CPF já registrado");
+            if(l.getClient().getEmail().equals(c.getEmail()))
+                throw new CadastroClienteException("e-mail já registrado");
+            if(l.getClient().getTelefone().equals(c.getTelefone()))
+                throw new CadastroClienteException("Telefone já registrado");
+        }
+
         Alocacao rent = new Alocacao(c);
 
         this.listAlocacoes.add(rent);
     }
 
-    public void alocarEquip(String nome, int dias, int id) {
+    public void alocarEquip(String nome, int dias, int id)
+        throws GerenciamentoException
+    {
+
         Alocacao rent = this.buscaCliente(nome);
         Equipamento gear = this.cadEquip.encontraEquipamento(id);
-        AlocEquip equip = rent.buscaAlocEquip(id);
+        AlocEquip equip;
+        try {
+            equip = rent.buscaAlocEquip(id);
+        } catch (CadastroAlocEquipException e) {
+            equip = null;
+        }
 
 
-        if (rent != null)
-            //colocar uma exceção caso o cliente não foi cadastrado
-            if (gear != null && gear.isDisponivel())
-                //exceção caso o equip não foi cadastrado ou não está disponivel
-                if (equip == null) {
-                    //exceção caso o equip já foi alocado pelo cliente
-                    equip = new AlocEquip(gear, dias);
-                    gear.setDisponivel(false);
-                    rent.getEquipAlocated().add(equip);
-                }
+        if (gear.isDisponivel())
+        {
+            //exceção caso o equip não foi cadastrado ou não está disponivel
+            if (equip == null) {
+                //exceção caso o equip já foi alocado pelo cliente
+                equip = new AlocEquip(gear, dias);
+                gear.setDisponivel(false);
+                rent.getEquipAlocated().add(equip);
+            } else
+                throw new EquipIsNotAvailableException("O equipamento já está na lista de alocações do cliente");
+        } else
+            throw new EquipIsNotAvailableException("Equipamento não está disponivel para alocação");
 
         rent.addHistorico(equip.getDataAloc() + "      ALOCAÇÃO EQUIPAMENTO ID: " + equip.getEquip().getCodID() + "\n");
     }
 
-    public Alocacao buscaCliente(String nome) {
+    public Alocacao buscaCliente(String nome)
+            throws GerenciamentoException
+    {
+        if (this.listAlocacoes.isEmpty())
+            throw new CadastroAlocacaoException("Lista de alocações vazia!\nCadastrar alocação");
+
         for (Alocacao l : listAlocacoes)
             if (l.getClient().getNome().equals(nome))
                 return l;
 
-        return null;
+        throw new ClienteNotFoundException("O Cliente não foi encontrado\n");
     }
 
-    public double valorEquip(String nome, int ID) {
+    public double valorEquip(String nome, int ID)
+        throws GerenciamentoException
+    {
         Alocacao rent = this.buscaCliente(nome);
+        AlocEquip equip = rent.buscaAlocEquip(ID);
 
-        if (rent != null) {
-            //retorna exceção caso cliente não seja encontrado ou não esteja cadastrado
-            AlocEquip equip = rent.buscaAlocEquip(ID);
+        if (equip != null)
+            return equip.getEquip().valorLocacao(equip.getDiasDeAloc());
+        else
+            throw new EquipIsNotAvailableException("Equipamento não encontrado/alocado na lista do cliente");
 
-            if (equip != null)
-                //retorna exceção caso equipamento não foi encontrado/alocado
-                return equip.getEquip().valorLocacao(equip.getDiasDeAloc());
-
-        }
-
-        //provisório para não dar erro na hora do teste, tirar na implementação de exceções
-        return 0;
     }
 
     public void mostraTotal(String nome)
+            throws GerenciamentoException
     {
         Alocacao rent = this.buscaCliente(nome);
-        double total = valorTotal(nome);
+        double total = 0;
+        boolean estaVazio = false;
+
+        try {
+            total = valorTotal(nome);
+        } catch (CadastroAlocEquipException e)
+        {
+            estaVazio = true;
+        }
+
         double subtototal = total;
 
         System.out.println("CLIENTE:\n" + rent.getClient());
@@ -83,7 +119,7 @@ public class GerenciaAlocacao {
         System.out.println("EQUIPAMENTOS ALOCODOS:\n");
 
 
-        if (rent.getEquipAlocated().isEmpty()) {
+        if (estaVazio) {
             System.out.println("** VAZIO **\n");
         } else {
             for (AlocEquip l : rent.getEquipAlocated()) {
@@ -107,59 +143,53 @@ public class GerenciaAlocacao {
         }
     }
 
-    public double valorTotal(String nome) {
+    public double valorTotal(String nome)
+            throws GerenciamentoException
+    {
         Alocacao rent = this.buscaCliente(nome);
         double total = 0;
 
-        if (rent.getEquipAlocated().isEmpty()) {
-            //Colocar uma exceção caso a lista seja vazia
-            return -1;
-        } else {
+        if (rent.getEquipAlocated().isEmpty())
+            throw new CadastroAlocEquipException("Lista de equipamentos alocados do cliente VAZIA");
+        else
             for (AlocEquip l : rent.getEquipAlocated()) {
-                //joga as mesmas exceções do método valorEquip
                 double valor = this.valorEquip(nome, l.getEquip().getCodID());
                 total += valor;
-
             }
-
-        }
-
 
         return total;
     }
 
-    public double multa(String nome, int ID) {
+    public double multa(String nome, int ID)
+            throws GerenciamentoException
+    {
         Alocacao rent = this.buscaCliente(nome);
         AlocEquip equip = rent.buscaAlocEquip(ID);
         double multaEquip = 0;
 
-        if (rent != null)
-            if (equip != null)
-            {
-                if (equip.estaAtrasado())
-                {
-                    //Multa = (Dias Atrasados * 0.005)*Preço a ser pago pela alocação
-                    multaEquip = (0.005 * equip.getDiasAtrasados()) * this.valorEquip(nome, ID);
-                }
-            }
+
+        if (equip.estaAtrasado())
+            //Multa = (Dias Atrasados * 0.005)*Preço a ser pago pela alocação
+            multaEquip = (0.005 * equip.getDiasAtrasados()) * this.valorEquip(nome, ID);
+
 
         return multaEquip;
-
     }
 
-    public void devolucao(String nome, int ID) {
+    public void devolucao(String nome, int ID)
+        throws GerenciamentoException
+    {
         Alocacao rent = this.buscaCliente(nome);
 
         //se id < 0, devolução de tudo que foi alocado pelo cliente
         if (ID < 0) {
-            //joga as mesmas exceções do método valorTotal
             double total = this.valorTotal(nome);
 
             for (AlocEquip l : rent.getEquipAlocated()) {
                 this.cadEquip.encontraEquipamento(l.getEquip().getCodID()).setDisponivel(true);
                 if (l.estaAtrasado())
                     System.out.println("ID: " + l.getEquip().getCodID() + ". Item devolvido com atraso." +
-                            " Multa acrecesntada ao pagamento");
+                            " Multa de R$"+ this.multa(rent.getClient().getNome(), l.getEquip().getCodID()) +" acrecesntada ao pagamento");
 
                 rent.addHistorico(l.getDataAloc() + "      DEVOLUÇÃO EQUIPAMENTO ID: " + l.getEquip().getCodID() + "\n");
             }
@@ -172,7 +202,7 @@ public class GerenciaAlocacao {
 
             if(equip.estaAtrasado())
                 System.out.println("ID: " + equip.getEquip().getCodID() + ". Item devolvido com atraso." +
-                        " Multa acrecesntada ao pagamento");
+                        " Multade R$"+ this.multa(rent.getClient().getNome(), equip.getEquip().getCodID()) +"  acrecesntada ao pagamento");
 
             rent.addHistorico(equip.getDataAloc() + "      DEVOLUÇÃO EQUIPAMENTO ID: " + equip.getEquip().getCodID() + "\n");
 
@@ -184,6 +214,7 @@ public class GerenciaAlocacao {
     }
 
     public void historicoCliente(String nome)
+            throws GerenciamentoException
     {
         Alocacao rent = this.buscaCliente(nome);
 

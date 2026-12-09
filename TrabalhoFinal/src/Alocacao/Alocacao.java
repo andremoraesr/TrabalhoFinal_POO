@@ -3,6 +3,9 @@ package Alocacao;
 import CadastraEquipamentos.ControleEquipamento;
 import Equipamentos.*;
 import CadastraCliente.*;
+import Excecoes.AlocEquipNotFoundException;
+import Excecoes.CadastroAlocEquipException;
+
 import java.util.List;
 
 import java.util.ArrayList;
@@ -28,12 +31,16 @@ public class Alocacao {
 
     //base
     AlocEquip buscaAlocEquip(int id)
+        throws CadastroAlocEquipException
     {
+        if (this.equipAlocated.isEmpty())
+            throw new CadastroAlocEquipException("Lista de equipamentos alocados do cliente VAZIA");
+
         for (AlocEquip a : this.equipAlocated)
             if (a.getEquip().getCodID() == id)
                 return a;
 
-        return null;
+        throw new AlocEquipNotFoundException("Equipamento não encontrado na lista de alocações do cliente");
     }
 
     void addHistorico(String s) { this.historico += s; }

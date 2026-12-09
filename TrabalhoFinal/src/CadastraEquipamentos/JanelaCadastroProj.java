@@ -1,6 +1,7 @@
 package CadastraEquipamentos;
 
 import Equipamentos.Projecao;
+import Excecoes.EquipIdDuplicadoException;
 
 import javax.swing.*;
 import java.awt.*;
@@ -37,13 +38,19 @@ public class JanelaCadastroProj {
             public void actionPerformed(ActionEvent e) {
                 int c = (int)codigoID.getValue();
                 String d = descricao.getText();
-                double v = (double)diaria.getValue();
-                double l = (double)lumens.getValue();
+                double v = ((Number) diaria.getValue()).doubleValue();
+                double l = ((Number) lumens.getValue()).doubleValue();
                 String r = resolucao.getText();
                 Projecao p = new Projecao(c, d, v, r, l);
-                controller.addEquipamento(p);
-                codigoID.setValue(0);  descricao.setText("");   diaria.setValue(0);   lumens.setValue(0);   resolucao.setText("");
-                codigoID.requestFocus();
+                try {
+                    controller.addEquipamento(p);
+                    codigoID.setValue(0);  descricao.setText("");   diaria.setValue(0);   lumens.setValue(0);   resolucao.setText("");
+                    codigoID.requestFocus();
+                } catch (EquipIdDuplicadoException ex) {
+                    JOptionPane.showMessageDialog(
+                            janela, ex.getMessage(), "ID duplicado", JOptionPane.ERROR_MESSAGE
+                    );
+                }
             }
         });
 

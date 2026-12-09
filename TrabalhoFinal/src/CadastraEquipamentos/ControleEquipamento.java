@@ -1,40 +1,51 @@
 package CadastraEquipamentos;
 
 import Equipamentos.*;
+import Excecoes.*;
+
 import java.util.ArrayList;
-import java.util.stream.Collectors;
-import java.util.List;
 
 public class ControleEquipamento {
-    private ArrayList<Equipamento> equipamento;
+    private ArrayList<Equipamento> equipamentos;
 
     //CONSTRUTORES
     public ControleEquipamento (ArrayList<Equipamento> q)
     {
         if (q != null)
-            this.equipamento = q;
+            this.equipamentos = q;
         else
-            this.equipamento = new ArrayList<Equipamento>();
+            this.equipamentos = new ArrayList<Equipamento>();
     }
 
     public ControleEquipamento() { this(null); }
 
-//MÉTODOS
-    //getters
-    public ArrayList<Equipamento> getEquipamento() {
-        return this.equipamento;
-    }
+    //MÉTODOS
+    //getter
+    public ArrayList<Equipamento> getEquipamentos() { return this.equipamentos; }
 
     //base
-    public void addEquipamento(Equipamento q) {
-        this.equipamento.add(q);
+    public void addEquipamento(Equipamento q)
+        throws EquipIdDuplicadoException
+    {
+        if(!equipamentos.isEmpty())
+        {
+            for(Equipamento e : equipamentos)
+            {
+                if(e.getCodID() == q.getCodID())
+                    throw new EquipIdDuplicadoException(
+                            "Já existe um equipamento cadastrado com o ID " + q.getCodID() + "."
+                    );
+            }
+        }
+
+        this.equipamentos.add(q);
     }
 
     public void listarEquipamentos()
     {
         System.out.println("EQUIPAMENTOS PARA ALOCAÇÃO");
         System.out.println("======================================================");
-        for (Equipamento e : this.equipamento)
+        for (Equipamento e : this.equipamentos)
             System.out.println(e);
         System.out.println("======================================================");
     }
@@ -42,19 +53,25 @@ public class ControleEquipamento {
     public void equipDisponivel() {
         System.out.println("EQUIPAMENTOS DISPONÍVEIS PARA ALOCAÇÃO");
         System.out.println("======================================================");
-        for (Equipamento e : this.equipamento)
+        for (Equipamento e : this.equipamentos)
             if (e.isDisponivel())
                 System.out.println(e);
         System.out.println("======================================================");
     }
 
-    public Equipamento encontraEquipamento(int cod) {
-        for(Equipamento eq:equipamento) {
+    public Equipamento encontraEquipamento(int cod)
+            throws CadastroEquipException
+    {
+        if(this.equipamentos.isEmpty())
+            throw new CadastroEquipException("A lista de Cadastro de Equipamentos está vazia!\nCadastrar Equipamentos na lista");
+
+        for(Equipamento eq:equipamentos) {
             if(eq.getCodID() == cod) {
                 return eq;
             }
         }
-        return null;
+
+        throw new EquipNotFoundException("Equipamento não foi encontrado na lista de cadastro da empresa\n");
     }
 }
 

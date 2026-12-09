@@ -1,6 +1,9 @@
 package CadastraEquipamentos;
 
 import javax.swing.JOptionPane;
+import Equipamentos.Equipamento;
+import Excecoes.CadastroEquipException;
+import Excecoes.EquipNotFoundException;
 
 public class Pop_upConsultar {
     public void consultar(ControleEquipamento controller) {
@@ -13,21 +16,26 @@ public class Pop_upConsultar {
             return;
         }
 
-        int cod = Integer.parseInt(codigoDigitado.trim());          //passa para inteiro
+        try {
+            int cod = Integer.parseInt(codigoDigitado.trim());          //passa para inteiro
+            Equipamento resultado = controller.encontraEquipamento(cod);
 
-        String resultado = controller.encontraEquipamento(cod).toString();
-
-        if(resultado == null) {
             JOptionPane.showMessageDialog(
-                    null, "Erro: equipamento com o código " + cod + " não encontrado.",
+                    null, "Equipamento encontrado: " + resultado,
+                    "Consulta", JOptionPane.INFORMATION_MESSAGE
+            );
+        } catch (EquipNotFoundException e)
+        {
+            JOptionPane.showMessageDialog(
+                    null, e.getMessage(),
                     "Equipamento não encontrado", JOptionPane.ERROR_MESSAGE
             );
-        }
-            else{
-                JOptionPane.showMessageDialog(
-                        null, "Equipamento encontrado: " + resultado,
-                        "Equipamento encontrado", JOptionPane.INFORMATION_MESSAGE
-                );
+        } catch (CadastroEquipException e)
+        {
+            JOptionPane.showMessageDialog(
+                    null, e.getMessage(),
+                    "Lista Vazia", JOptionPane.ERROR_MESSAGE
+            );
         }
     }
 }

@@ -1,6 +1,8 @@
 package trabalhoFinal.equipamento;
 
-import trabalhoFinal.excecoes.*;
+import trabalhoFinal.excecoes.CadastroEquipException;
+import trabalhoFinal.excecoes.EquipIdDuplicadoException;
+import trabalhoFinal.excecoes.EquipNotFoundException;
 
 import java.util.ArrayList;
 

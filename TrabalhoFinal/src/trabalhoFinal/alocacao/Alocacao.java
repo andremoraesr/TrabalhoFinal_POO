@@ -1,12 +1,9 @@
 package trabalhoFinal.alocacao;
 
-import trabalhoFinal.equipamento.ControleEquipamento;
-import trabalhoFinal.equipamento.*;
-import trabalhoFinal.cliente.*;
+import trabalhoFinal.cliente.Cliente;
+import trabalhoFinal.equipamento.Equipamento;
 import trabalhoFinal.excecoes.AlocEquipNotFoundException;
 import trabalhoFinal.excecoes.CadastroAlocEquipException;
-
-import java.util.List;
 
 import java.util.ArrayList;
 

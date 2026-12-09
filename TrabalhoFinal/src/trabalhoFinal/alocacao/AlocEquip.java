@@ -1,11 +1,8 @@
 package trabalhoFinal.alocacao;
 
-import trabalhoFinal.cliente.Cliente;
 import trabalhoFinal.equipamento.Equipamento;
 import java.time.LocalDate;
 import java.time.temporal.ChronoUnit;
-
-import java.util.ArrayList;
 
 public class AlocEquip
 {

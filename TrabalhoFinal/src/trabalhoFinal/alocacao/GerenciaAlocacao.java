@@ -1,9 +1,14 @@
 package trabalhoFinal.alocacao;
 
 import trabalhoFinal.equipamento.ControleEquipamento;
-import trabalhoFinal.cliente.*;
+import trabalhoFinal.cliente.Cliente;
 import trabalhoFinal.equipamento.Equipamento;
-import trabalhoFinal.excecoes.*;
+import trabalhoFinal.excecoes.CadastroAlocacaoException;
+import trabalhoFinal.excecoes.CadastroAlocEquipException;
+import trabalhoFinal.excecoes.CadastroClienteException;
+import trabalhoFinal.excecoes.ClienteNotFoundException;
+import trabalhoFinal.excecoes.EquipIsNotAvailableException;
+import trabalhoFinal.excecoes.GerenciamentoException;
 
 
 import java.time.LocalDate;

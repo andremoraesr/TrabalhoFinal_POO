@@ -1,6 +1,7 @@
 package Alocacao;
 
 import CadastraCliente.Cliente;
+import Excecoes.GerenciamentoException;
 
 import javax.swing.*;
 import java.awt.*;
@@ -33,11 +34,19 @@ public class JanelaCriarLocacao extends JFrame {
         botaoSalvar.addActionListener(new ActionListener() {
             @Override
             public void actionPerformed(ActionEvent e) {
-                int d = (Integer)dias.getValue();
-                int id = Integer.parseInt(ID.getText());
                 if(!ID.getText().isEmpty()) {
-                    controller.alocarEquip(nome, d, id);
-                    ID.setText("");
+                    try {
+                        int d = (Integer)dias.getValue();
+                        int id = Integer.parseInt(ID.getText());
+                        controller.alocarEquip(nome, d, id);
+                        ID.setText("");
+                    }
+                    catch(GerenciamentoException ex) {
+                        JOptionPane.showMessageDialog(null, ex.getMessage(), "Erro ao alocar equipamento\n", JOptionPane.ERROR_MESSAGE);
+                    }
+                    catch (NumberFormatException ex) {
+                        JOptionPane.showMessageDialog(null, ex.getMessage(), "Informe um ID numérico válido", JOptionPane.ERROR_MESSAGE);
+                    }
                 }
                 else {
                     System.out.println("\nCampo vazio.\n");
@@ -52,5 +61,7 @@ public class JanelaCriarLocacao extends JFrame {
                 dispose();
             }
         });
+
+        setLocationRelativeTo(null);
     }
 }

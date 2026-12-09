@@ -18,7 +18,7 @@ public class JanelaListarDisponiveis {
         painel.setLayout(new BoxLayout(painel, BoxLayout.Y_AXIS));
         painel.add(botaoVoltar);
 
-        ArrayList<Equipamento> equipamentos = controller.getEquipamento();
+        ArrayList<Equipamento> equipamentos = controller.getEquipamentos();
 
         if(equipamentos.isEmpty()) {
             painel.add(new JLabel("Nenhum equipamento cadastrado."));
@@ -44,6 +44,7 @@ public class JanelaListarDisponiveis {
             }
         });
 
+        janela.setLocationRelativeTo(null);
         janela.getContentPane().add(painel);
         janela.setVisible(true);
     }

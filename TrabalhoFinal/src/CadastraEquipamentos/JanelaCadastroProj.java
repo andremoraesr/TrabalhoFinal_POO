@@ -62,6 +62,7 @@ public class JanelaCadastroProj {
             }
         });
 
+        janela.setLocationRelativeTo(null);
         janela.setVisible(true);
     }
 }

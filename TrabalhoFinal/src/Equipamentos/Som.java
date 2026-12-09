@@ -22,7 +22,7 @@ public class Som
     @Override
     public String toString() {
         return super.toString()
-                + "\nCanais de áudio: " + quantCanais + " || Potência: " + potencia;
+                + "\n Canais de áudio: " + quantCanais + " || Potência: " + potencia;
     }
 
     public double valorLocacao(int dia)

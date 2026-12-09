@@ -22,7 +22,7 @@ public class Iluminacao
     @Override
     public String toString() {
         return super.toString()
-                + "\nTipo de iluminação: " + tipoIlumina + " || Potência: " + potencia;
+                + "\n Tipo de iluminação: " + tipoIlumina + " || Potência: " + potencia;
     }
 
     public double valorLocacao(int dia)

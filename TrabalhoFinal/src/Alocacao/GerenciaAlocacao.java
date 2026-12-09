@@ -202,7 +202,7 @@ public class GerenciaAlocacao {
 
             if(equip.estaAtrasado())
                 System.out.println("ID: " + equip.getEquip().getCodID() + ". Item devolvido com atraso." +
-                        " Multade R$"+ this.multa(rent.getClient().getNome(), equip.getEquip().getCodID()) +"  acrecesntada ao pagamento");
+                        " Multa de R$"+ this.multa(rent.getClient().getNome(), equip.getEquip().getCodID()) +"  acrecesntada ao pagamento");
 
             rent.addHistorico(equip.getDataAloc() + "      DEVOLUÇÃO EQUIPAMENTO ID: " + equip.getEquip().getCodID() + "\n");
 
@@ -219,7 +219,7 @@ public class GerenciaAlocacao {
         Alocacao rent = this.buscaCliente(nome);
 
         if(rent == null) {
-            System.out.println("\nEsse cliente não está cadastrado.\n");
+            throw new ClienteNotFoundException("\nEsse cliente não está cadastrado.\n");
         }
         else {
             System.out.println("HISTÓRICO\nCLIENTE: " + rent.getClient().getNome() + "\n");
@@ -234,7 +234,6 @@ public class GerenciaAlocacao {
                 System.out.println(al);
 
     }
-
 
 }
 

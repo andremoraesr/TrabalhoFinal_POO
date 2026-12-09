@@ -22,7 +22,7 @@ public class Projecao
     @Override
     public String toString() {
         return super.toString()
-                + "\nResolução: " + resolucao + " || Lúmens: " + lumens;
+                + "\n Resolução: " + resolucao + " || Lúmens: " + lumens;
     }
 
     public double valorLocacao(int dia)

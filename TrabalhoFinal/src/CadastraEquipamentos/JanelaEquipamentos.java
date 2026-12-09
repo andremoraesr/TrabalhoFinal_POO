@@ -86,6 +86,7 @@ public class JanelaEquipamentos {
             }
         });
 
+        janela.setLocationRelativeTo(null);
         janela.setVisible(true);
     }
 }

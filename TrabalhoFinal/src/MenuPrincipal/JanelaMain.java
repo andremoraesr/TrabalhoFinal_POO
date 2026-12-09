@@ -67,6 +67,7 @@ public class JanelaMain {
             }
         });
 
+        janela.setLocationRelativeTo(null);
         janela.setVisible(true);
     }
 }

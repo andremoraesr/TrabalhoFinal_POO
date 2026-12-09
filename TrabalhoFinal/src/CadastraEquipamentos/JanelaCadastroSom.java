@@ -61,6 +61,7 @@ public class JanelaCadastroSom {
             }
         });
 
+        janela.setLocationRelativeTo(null);
         janela.setVisible(true);
     }
 }

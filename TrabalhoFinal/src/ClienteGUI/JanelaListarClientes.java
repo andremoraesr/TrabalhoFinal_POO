@@ -44,6 +44,7 @@ public class JanelaListarClientes {
             }
         });
 
+        janela.setLocationRelativeTo(null);
         painel.add(botaoVoltar);
         janela.setVisible(true);
     }

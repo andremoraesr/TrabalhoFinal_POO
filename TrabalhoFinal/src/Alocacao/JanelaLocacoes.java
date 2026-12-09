@@ -2,6 +2,7 @@ package Alocacao;
 
 import CadastraCliente.Cliente;
 import CadastraCliente.ControleCliente;
+import Excecoes.GerenciamentoException;
 
 import javax.swing.*;
 import java.awt.*;
@@ -53,10 +54,16 @@ public class JanelaLocacoes extends JFrame {
         botaoDevolver.addActionListener(new ActionListener() {
             @Override
             public void actionPerformed(ActionEvent e) {
-                int id = Integer.parseInt(idEq.getText());
-                controller.devolucao(nomeCLI.getText(), id);
-                idEq.setText("");
-                nomeCLI.setText("");
+                try {
+                    int id = Integer.parseInt(idEq.getText());
+                    controller.devolucao(nomeCLI.getText(), id);
+                    idEq.setText("");
+                    nomeCLI.setText("");
+                } catch (GerenciamentoException ex) {
+                    JOptionPane.showMessageDialog(null, ex.getMessage(), "Erro na devolução", JOptionPane.ERROR_MESSAGE);
+                } catch (NumberFormatException ex) {
+                    JOptionPane.showMessageDialog(null, "Informe um ID numérico válido.", "Erro", JOptionPane.ERROR_MESSAGE);
+                }
             }
         });
 
@@ -70,14 +77,23 @@ public class JanelaLocacoes extends JFrame {
         botaoHistorico.addActionListener(new ActionListener() {
             @Override
             public void actionPerformed(ActionEvent e) {
-                controller.historicoCliente(nomeCLI.getText());
+                try {
+                    controller.historicoCliente(nomeCLI.getText());
+                    nomeCLI.setText("");
+                } catch (GerenciamentoException ex) {
+                    JOptionPane.showMessageDialog(null, ex.getMessage(), "Erro ao buscar histórico", JOptionPane.ERROR_MESSAGE);
+                }
             }
         });
 
         botaoDetalhes.addActionListener(new ActionListener() {
             @Override
             public void actionPerformed(ActionEvent e) {
-                //AQUI!!!
+                String n = nomeCLI.getText();
+                if(!n.isEmpty()) {
+                    new JanelaDetalhes(JanelaLocacoes.this, controller, n);
+                    JanelaLocacoes.this.setVisible(false);
+                }
             }
         });
 
@@ -89,6 +105,7 @@ public class JanelaLocacoes extends JFrame {
             }
         });
 
+        setLocationRelativeTo(null);
         setVisible(true);
     }
 }

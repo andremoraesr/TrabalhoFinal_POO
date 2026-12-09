@@ -1,6 +1,7 @@
-package trabalhoFinal.alocacao;
+package trabalhoFinal.ui.alocacao;
 
 import Excecoes.GerenciamentoException;
+import trabalhoFinal.alocacao.GerenciaAlocacao;
 
 import javax.swing.*;
 import java.awt.*;

@@ -43,6 +43,7 @@ public class JanelaCliente {
                 String t = telefone.getText();
                 if(!n.isEmpty() && !em.isEmpty() && !c.isEmpty() && !t.isEmpty()) {
                         controller.cadastrar(new Cliente(c, t, n, em));
+                        nome.setText("");   email.setText("");  cpf.setText("");    telefone.setText("");
                 }
             }
         });

@@ -17,14 +17,14 @@ public class JanelaListarClientes {
         janela.setSize(1000, 800);
         janela.setLayout(new BorderLayout());
         painel.setLayout(new BoxLayout(painel, BoxLayout.Y_AXIS));
-        ArrayList<Cliente> clientes = controller.exporta();
+        ArrayList<Cliente> clientes = controller.getClientes();
 
         if(clientes.isEmpty()) {
             painel.add(new JLabel("Nenhum cliente cadastrado."));
         }
         else {
             for(Cliente c: clientes) {
-                JLabel infoCliente = new JLabel(c.printarCliente());
+                JLabel infoCliente = new JLabel(c.toString());
                 infoCliente.setBorder(BorderFactory.createCompoundBorder(
                         BorderFactory.createMatteBorder(0, 0, 1, 0, Color.LIGHT_GRAY),
                         BorderFactory.createEmptyBorder(10, 10, 10, 10)

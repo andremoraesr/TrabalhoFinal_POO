@@ -53,7 +53,7 @@ public class Alocacao {
             for (AlocEquip e : this.equipAlocated)
                 m += e.toString();
 
-        return "CLIENTE:\n" + this.client +
+        return this.client +
                 "\nAPARELHOS ALOCADOS\n" + m;
 
     }

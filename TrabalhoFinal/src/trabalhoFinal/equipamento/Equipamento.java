@@ -34,9 +34,12 @@ public class Equipamento implements Locavel {
 
     @Override
     public String toString() {
+        if(this.disponivel) {
+            return "\nProduto: " + this.descricao + " || Código: " + this.codID
+                    + "\n Valor da diária: R$" + this.diaria + " || Disponível: sim ||";
+        }
         return "\nProduto: " + this.descricao + " || Código: " + this.codID
-                + "\n Valor da diária: R$" + this.diaria + " || Disponível: " + this.disponivel;
-
+                + "\n Valor da diária: R$" + this.diaria + " || Disponível: não ||";
     }
 
 }
